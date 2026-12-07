@@ -1,59 +1,55 @@
-# PetClinic
+# 🏥 PetClinic - Angular 21 Web UI
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.1.
+เว็บแอปพลิเคชันระบบบริหารจัดการคลินิกสัตว์เลี้ยงครบวงจร พัฒนาด้วย **Angular 21**, **TypeScript**, **SCSS**, **Angular Material**, และ **Bootstrap 5** ออกแบบตามหลัก **Angular Architecture** พร้อมระบบสิทธิ์ผู้ใช้ (Role-based Guards), การจัดการนัดหมาย, เวชระเบียน, ใบเสร็จ และร้านค้าออนไลน์สำหรับสัตว์เลี้ยง
 
-## Development server
+## ✨ ฟีเจอร์หลัก (Key Features)
 
-To start a local development server, run:
+- **ระบบยืนยันตัวตนและสิทธิ์การใช้งาน (Auth & Role Guards):** รองรับ Login, Register, Profile และการจำกัดสิทธิ์เข้าถึงหน้าต่างๆ ด้วย `auth.guard` และ `role.guard`
+- **แดชบอร์ดและการค้นหาด่วน (Dashboard & Quick Search):** ภาพรวมข้อมูลคลินิกพร้อมระบบค้นหาสัตว์เลี้ยงอย่างรวดเร็ว (`PetQuickSearchComponent`)
+- **ระบบนัดหมายและปฏิทิน (Appointments & Calendar):** จัดการคิวนัดหมาย ปฏิทินนัดตรวจ และหน้านัดหมายของฉัน (`my-appointments`)
+- **เวชระเบียนและการตรวจรักษา (Medical Records & Treatment):** บันทึกประวัติการรักษา ดูประวัติการรักษาของสัตว์เลี้ยง (`my-treatment-history`) และจัดการข้อมูลสัตวแพทย์/เจ้าของ/สัตว์เลี้ยง
+- **ระบบรับฝากเลี้ยง (Boarding):** จองห้องฝากเลี้ยงผ่าน Dialog (`BoardingBookingDialog`) และติดตามสถานะ
+- **ร้านค้าสัตว์เลี้ยงและใบเสร็จ (Shop, Cart, Checkout & Bills):** ระบบเลือกซื้อสินค้า ตะกร้าสินค้า (`CartService`) ชำระเงิน ประวัติคำสั่งซื้อ ใบเสร็จ และรายงานสรุปผล (`reports`)
+- **เชื่อมต่อ RESTful API:** ใช้งาน `HttpClient` และ `RxJS` ใน `ClinicApiService` เพื่อดึงข้อมูลสายพันธุ์สุนัขจาก Public Dog API มาช่วยแนะนำในฟอร์ม
 
-```bash
-ng serve
+## 🛠️ เทคโนโลยีที่ใช้ (Tech Stack)
+
+- **Framework:** Angular 21 (`@angular/core ^21.2`, Standalone Architecture & Signals)
+- **Language:** TypeScript 5.9
+- **UI Libraries:** Angular Material 21, Bootstrap 5.3, SCSS
+- **Reactive & HTTP:** RxJS 7.8, Angular `HttpClient`
+
+## 📁 โครงสร้างโปรเจกต์ (Project Structure)
+
+```text
+src/app/
+├── components/shared/    # คอมโพเนนต์ใช้ซ้ำ (ConfirmDialog ฯลฯ)
+├── data/                 # ชุดข้อมูลตั้งต้นและ Storage helper
+├── guards/               # auth.guard.ts, role.guard.ts
+├── models/               # TypeScript Interfaces (Pet, Owner, Vet, Appointment, MedicalRecord ฯลฯ)
+├── services/             # AuthService, CartService, ClinicApiService, PetSearchService, ToastService
+├── pages/                # 22 หน้าฟังก์ชัน (dashboard, appointments, calendar, boarding, medical-records,
+│                         # treatment, pets, owners, vets, shop, cart, checkout, orders, bills, reports ฯลฯ)
+├── app.routes.ts         # การกำหนดเส้นทาง (Routing)
+└── app.config.ts         # การตั้งค่าแอปพลิเคชัน
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 🚀 วิธีติดตั้งและรันโปรเจกต์ (Getting Started)
 
-## Code scaffolding
+1. **โคลนโปรเจกต์**
+   ```bash
+   git clone https://github.com/First2666/Anglar-UI.git
+   cd Anglar-UI
+   ```
+2. **ติดตั้ง Dependencies**
+   ```bash
+   npm install
+   ```
+3. **รัน Development Server**
+   ```bash
+   npm start
+   ```
+   เปิดเบราว์เซอร์ไปที่ `http://localhost:4200/`
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 👤 ผู้พัฒนา (Author)
+- **Supharoek Totanakan** — [GitHub: @First2666](https://github.com/First2666)
